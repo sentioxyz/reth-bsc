@@ -34,7 +34,7 @@ RUN cargo chef cook --profile $BUILD_PROFILE --features "$FEATURES" --recipe-pat
 
 # Build application
 COPY --exclude=dist . .
-RUN cargo build --bin reth-bsc --profile $BUILD_PROFILE --features "$FEATURES"
+RUN cargo build --profile $BUILD_PROFILE --features "$FEATURES" --locked --bin reth-bsc
 
 # ARG is not resolved in COPY so we have to hack around it by copying the
 # binary to a temporary location
@@ -48,7 +48,7 @@ WORKDIR /app
 COPY --from=builder /app/reth-bsc /usr/local/bin
 
 # Copy licenses
-COPY LICENSE* ./
+COPY LICENSE-* ./
 
 EXPOSE 30303 30303/udp 9001 8545 8546
 ENTRYPOINT ["/usr/local/bin/reth-bsc"]
